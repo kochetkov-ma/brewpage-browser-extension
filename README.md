@@ -71,3 +71,7 @@ Support: [info@brewpage.app](mailto:info@brewpage.app)
 ## License
 
 MIT
+
+---
+
+Also by the author: [Yasna](https://yasna.bot) - a personal AI assistant for work and family in Telegram and MAX.
