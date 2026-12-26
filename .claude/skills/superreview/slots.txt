@@ -1,0 +1,81 @@
+# Values of this review. An edit here changes no file: /brewcode:superreview-setup upgrade "<what changed>" does.
+@@ PROJECT_NAME
+brewpage-browser-extension
+@@ ARBITER_AGENT
+general-purpose
+@@ SCOPE_AGENT
+task-tracker
+@@ TRACKER_LABEL
+.claude/features board (read-only)
+@@ SPEC_LOCATION
+.claude/features/tasks/*/spec*.md, .claude/features/tasks/*/design.md
+@@ PLAN_LOCATION
+.claude/features/**
+@@ POLICY_LOCATION
+CLAUDE.md, AGENTS.md, .claude/rules/**, .claude/convention/**
+@@ TEAM_NOTE
+one developer keeps this small, and every release runs in the browsers of its users
+@@ PATHSPEC
+'src/*' 'test/*' 'scripts/*' 'manifest.json' 'package.json' 'package-lock.json' '.nvmrc'
+@@ BOARD_DIRS
+'.claude/features'
+@@ TASK_ID_RE
+(T|BUG|M)-[A-Z0-9]+(-[A-Z0-9]+)*
+@@ FILE_GROUP_MAP
+| Group | Paths | Agent |
+|---|---|---|
+| extension | `src/**`, `manifest.json` | DEGRADED -> Explore |
+| tests and build | `test/**`, `scripts/**`, `package.json`, `package-lock.json`, `.nvmrc` | DEGRADED -> Explore |
+| everything else | any other path | DEGRADED -> Explore |
+@@ RULE_POINTER_TABLE
+| File | What it decides |
+|---|---|
+| `AGENTS.md` | what to edit, privacy defaults, how to test and package |
+| `.claude/convention/project-architecture.md` | where things live, what the package ships |
+| `.claude/convention/reference-patterns.md` | which code to copy for a new flow, action, page or setting |
+| `.claude/convention/testing-conventions.md` | form of a test, fakes and helpers |
+| `.claude/rules/semble-first.md` | how to search the code |
+@@ FOCUS_TABLE
+| Rank | Focus |
+|---|---|
+| 1 | correctness |
+| 2 | architecture and borders |
+| 3 | reuse |
+| 4 | pinned versions |
+| 5 | business requirements |
+@@ SHARED_SURFACES_TABLE
+| Surface | Paths | Who depends on it |
+|---|---|---|
+| Permissions, version and entry points | `manifest.json` | both browser builds, every installed copy |
+| BrewPage HTTP calls | `src/api.js` | all publish flows |
+| Stored settings and owner token | `src/settings.js` | all publish flows, the options page, data of installed copies |
+| Package content and Firefox overrides | `scripts/package.mjs` | both archives |
+| Dependencies | `package.json`, `package-lock.json` | lint and package runs |
+@@ GATES
+gate test . package.json npm run test
+gate lint . node_modules npm run lint
+@@ PROJECT_INVARIANTS_TABLE
+| Invariant | This project | Drift signal |
+|---|---|---|
+| Planned scale | not stated in this project | `intent#scale`: queues, retries or caches around a single publish click |
+| Testing policy | `npm test` runs `test/*.test.mjs` with synthetic content only (`AGENTS.md`, `package.json`) | `intent#tests`: a test framework or DOM library, a test that needs a real tab or token |
+| Dependency policy | no runtime dependency, one pinned dev dependency, `web-ext` (`package.json`) | `intent#deps`: a `dependencies` block, a bundler, a second dev tool |
+| File layout policy | edit `src/` and the root `manifest.json`, never `dist/` (`AGENTS.md`) | `intent#files`: a change in `dist/`, a second manifest in the sources |
+| Architecture stance | plain ES modules without a build step; Firefox differences only in the packager (`AGENTS.md`, `scripts/package.mjs`) | `intent#arch`: a browser switch in `src/`, a transpiler |
+@@ DRIFT_EXAMPLES_TABLE
+| Rule | Looks like here |
+|---|---|
+| `intent#policy` | a publish without a click of the user, or a default namespace that lists publications |
+| `intent#scope` | a new permission in `manifest.json` that the task does not name |
+| `intent#deps` | a Markdown or HTTP package next to `src/markdown.js` and `src/api.js` |
+| `intent#arch` | a second `fetch` to BrewPage outside `src/api.js` |
+| `intent#files` | Firefox keys in the root `manifest.json` instead of `scripts/package.mjs` |
+@@ EVIDENCE_COMMANDS_BASH
+```bash
+git diff --stat HEAD
+git log --oneline -15
+git status --short
+git diff --name-only --diff-filter=A HEAD
+git diff HEAD -- 'package.json' 'manifest.json'
+git ls-files 'test/*.test.mjs' | wc -l
+```
