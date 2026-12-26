@@ -46,3 +46,4 @@ The first row that matches a file counts; a file without a row is edited by `gen
 | `AGENTS.md` and `CLAUDE.md` | shared project rules stand in `AGENTS.md` only; `CLAUDE.md` points there and holds nothing else but the line of this command |
 | `.claude/convention/*.md` | keep the frontmatter keys `doc_type`, `version`, `content_version`, `generated_by`, `last_updated`; a code reference has the form `path::symbol` and must exist |
 | public repository | no path of a machine, no secret, no private data in any file |
+| after an edit | run `npm test`, as `AGENTS.md` asks; it takes under a second |
