@@ -12,7 +12,7 @@ Browser extension (Manifest V3) that publishes what you are looking at to [BrewP
 - **Publish image**: right-click an image and publish it as a file (works when the page itself can read the image).
 - **Upload an image or file**: pick any local file; HTML and Markdown files become pages.
 
-Every action is also in the right-click menu. The result shows the link with a **Copy link** button.
+Page, selection and image are also in the right-click menu; the file upload is in the popup only. The result shows the link with a **Copy link** button.
 
 Install BrewPage Publisher in your browser. Open a page and click **Publish this page**, select text and click **Publish selection as Markdown**, or right-click an image and choose **Publish image to BrewPage**. Share the returned link. Keep your owner token and any management link private.
 
