@@ -1,3 +1,8 @@
+---
+last_updated: "2026-12-24"
+update_every: 10d
+---
+
 # BrewPage Publisher · browser extension
 
 - Edit `src/` and the root [MV3 manifest](manifest.json), never `dist/`. Chromium uses the root manifest unchanged. Keep Firefox-only overrides in the [packager](scripts/package.mjs), which writes separate manifests and archives.
